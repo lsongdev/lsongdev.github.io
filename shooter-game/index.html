@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1127">
+<meta name="description" content="An endless arcade space shooter with touch and keyboard controls.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Endless Space">
+<title>Endless Space Shooter</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.svg" alt="" width="40" height="40">
+  <div><p>ARCADE · SURVIVAL</p><h1>Endless Space</h1></div>
+  <button id="pause" type="button" disabled>Pause</button>
+</header>
+<div class="stats" aria-label="Game statistics">
+  <div><span>SCORE</span><strong id="score">0</strong></div>
+  <div><span>BEST</span><strong id="best">0</strong></div>
+  <div><span>HULL</span><strong id="lives">3</strong></div>
+</div>
+<div class="field" id="field">
+  <canvas id="game" width="360" height="480" aria-label="Space shooter playfield"></canvas>
+  <section class="overlay" id="overlay">
+    <p id="phase">SECTOR 01</p>
+    <h2 id="headline">Into the dark</h2>
+    <p id="note">Survive the incoming waves.</p>
+    <button class="primary" id="action" type="button">Launch</button>
+  </section>
+</div>
+<p class="hint">Drag or use the arrow keys to steer. Auto-fire is on.</p>
+</main>
+</body>
+</html>
