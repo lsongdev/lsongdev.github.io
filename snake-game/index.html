@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111327">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="贪吃蛇">
+  <title>贪吃蛇</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script type="module" src="./game.js?v=1"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1><img src="./icons/icon.svg" width="33" height="33" alt="">贪吃蛇</h1>
+      <dl><div><dt>得分</dt><dd id="score">0</dd></div><div><dt>最高</dt><dd id="best">0</dd></div></dl>
+      <button id="pause" class="pause" type="button" aria-label="暂停" aria-keyshortcuts="P Escape" disabled><span aria-hidden="true">Ⅱ</span></button>
+    </header>
+    <section class="arena" aria-label="贪吃蛇">
+      <canvas id="game" width="360" height="360" aria-label="贪吃蛇">贪吃蛇</canvas>
+      <div class="overlay" id="overlay">
+        <div class="card">
+          <strong id="overlay-title" role="status">准备好了吗？</strong>
+          <p id="overlay-note">滑动棋盘或用方向键</p>
+          <button id="action" type="button">开始游戏</button>
+        </div>
+      </div>
+    </section>
+    <footer><p>滑动棋盘或按方向键</p><div class="dpad" aria-label="方向">
+ <button data-dir="left" aria-label="左">←</button><button data-dir="up" aria-label="上">↑</button><button data-dir="down" aria-label="下">↓</button><button data-dir="right" aria-label="右">→</button></div></footer>
+  </main>
+</body>
+</html>

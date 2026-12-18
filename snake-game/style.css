@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: var(--scheme); }
+body {
+  margin: 0;
+  min-height: 100vh; min-height: 100dvh;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--page); color: var(--ink);
+  display: grid; place-items: center;
+  padding: max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));
+}
+.shell { width: min(100%,var(--width)); display: grid; gap: 7px; }
+header { min-width: 0; display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+h1 { display: flex; align-items: center; gap: 6px; margin: 0 auto 0 0; font-size: clamp(16px,5vw,25px); letter-spacing: -.035em; white-space: nowrap; }
+h1 img { border-radius: 10px; }
+dl { display: flex; gap: 3px; margin: 0; }
+dl div { min-width: 38px; padding: 3px 5px; border-radius: 10px; background: var(--panel); text-align: center; }
+dt { font-size: 9px; color: var(--muted); font-weight: 700; line-height: 1.2; }
+dd { line-height: 1.18; font-variant-numeric: tabular-nums; font-weight: 900; margin: 0; font-size: 17px; }
+button { border: 0; background: var(--button); color: var(--button-ink); font: inherit; font-weight: 750; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:disabled { opacity: .42; cursor: default; }
+.pause { border-radius: 12px; width: 44px; height: 44px; flex: 0 0 44px; background: var(--panel); color: var(--ink); }
+.arena { position: relative; min-width: 0; border-radius: 22px; overflow: hidden; isolation: isolate; box-shadow: var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none; }
+canvas { display: block; width: 100%; height: auto; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 14px; background: var(--scrim); pointer-events: none; }
+.card { max-width: 100%; text-align: center; width: 220px; padding: 15px 12px 13px; background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+.card strong { display: block; font-size: clamp(18px,6vw,24px); line-height: 1.05; letter-spacing: -.035em; }
+.card p { margin: 7px 0 9px; font-size: 12px; color: var(--muted); }
+.card button { width: 100%; min-height: 44px; border-radius: 13px; pointer-events: auto; }
+footer { color: var(--muted); text-align: center; font-size: 12px; }
+footer p { margin: 0; }
+kbd { font: inherit; font-weight: 750; padding: 1px 5px; border-radius: 4px; background: var(--panel); }
+:root {
+  --scheme:dark; --page:#111327; --ink:#f6f3ff; --muted:#b6b2d2; --panel:#262847;
+  --button:#aeffbc; --button-ink:#14211c; --focus:#f1a9ff; --card:#252647;
+  --border:#53567e; --scrim:#11132775; --shadow:0 8px 26px #06071270;
+  --width:min(435px, calc(100dvh - 132px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+}
+.dpad { display:flex; justify-content:center; gap:5px; margin-top:5px; }
+.dpad button { color:var(--ink); background:var(--panel); border-radius:11px; width:48px; height:44px; font-size:21px; }
+.dpad button:active { background:#535181; }
+@media (max-height: 440px) and (orientation: landscape) {
+  :root { --width:min(560px, 96vw); }
+  .shell { grid-template-columns: minmax(150px, 1fr) minmax(0, 1.8fr); gap: 8px 12px; }
+  header { grid-column: 1; flex-wrap: wrap; align-content: end; }
+  header h1 { flex-basis: 100%; }
+  .arena { grid-column: 2; grid-row: 1 / 3; justify-self: center; width: min(100%, calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+  footer { grid-column: 1; }
+  .dpad { flex-wrap: wrap; }
+}
