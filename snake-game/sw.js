@@ -1,8 +1,8 @@
 const PREFIX = 'lsong-arcade-snake-';
-const CACHE = PREFIX + '1';
+const CACHE = PREFIX + '2';
 const ENTRY = './index.html';
 const FILES = [ENTRY, './style.css?v=1', './game.js?v=1', './engine.js',
-  './manifest.webmanifest', './icons/icon.svg', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+  './manifest.webmanifest?v=2', './icons/icon.svg?v=2', './icons/icon-180.png?v=2', './icons/icon-192.png?v=2', './icons/icon-512.png?v=2', './icons/icon-maskable-512.png?v=2'];
 const scope = new URL(self.registration.scope);
 const allowed = new Set(FILES.map(path => new URL(path, scope).href));
 
